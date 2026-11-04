@@ -1,17 +1,55 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/f", "destination": "/api/for" },
-    { "source": "/for", "destination": "/api/for" },
-    { "source": "/made", "destination": "/" }
+    {
+      "source": "/f",
+      "destination": "/api/for"
+    },
+    {
+      "source": "/for",
+      "destination": "/api/for"
+    },
+    {
+      "source": "/made",
+      "destination": "/"
+    }
   ],
-  "functions": { "api/for.js": { "includeFiles": "equation.html" } },
+  "functions": {
+    "api/for.js": {
+      "includeFiles": "equation.html"
+    }
+  },
   "headers": [
-    { "source": "/equation-audio-v1.mp3", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/card.webp", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }, { "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "no-referrer" }
-    ] }
+    {
+      "source": "/cards/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/equation-audio-v1.mp3",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
   ]
 }
