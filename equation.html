@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <!--META-->
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/analytics.js" defer></script>
+  <script src="/core.js" defer></script>
+  <script src="/scene.js" defer></script>
+  <script src="/receive.js" defer></script>
+</head>
+<body class="gift-page">
+<audio id="bgm" src="/equation-audio-v1.mp3" preload="auto"></audio>
+<button id="reveal" class="entry-gate" type="button" aria-label="Open your equation"><span class="g1" id="gate-name"><!--GATE_NAME--></span><span class="g2">tap to open</span></button>
+<main class="gift" id="experience" hidden>
+  <p id="sender" class="sender">Someone drew this for you.</p>
+  <div class="gift-art"><canvas id="scene" role="img" aria-label="Two parallel lines meet, and a chain of circles redraws a hand-drawn heart from the point where they cross"></canvas></div>
+  <p id="caption" class="caption" aria-live="polite"></p>
+  <div id="message" class="message" hidden><p id="note"></p><p id="signature" class="sender"></p><p id="eqtext" class="eq"></p></div>
+  <nav class="gift-actions" aria-label="Equation actions"><button id="replay" class="text-button" type="button" hidden>Watch it again</button><button id="sound" class="text-button" type="button" aria-label="Mute sound" aria-pressed="true" hidden>Sound on</button><a href="/">Draw one for someone</a></nav>
+</main>
+<noscript><p>Someone drew you a heart and turned it into an equation. Turn on JavaScript to watch it.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07060a">
+  <title>Hand-drawn Heart — drawn by you, redrawn by math</title>
+  <meta name="description" content="Tell your story, draw a heart with your finger, and it becomes an equation. They tap, and watch math redraw your heart for them. Free, no sign-up.">
+  <meta property="og:title" content="Some feelings are easier to graph.">
+  <meta property="og:description" content="Draw a heart with your finger. It becomes an equation, and math redraws it for them. Free, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://hand-drawn-heart.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://hand-drawn-heart.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/analytics.js" defer></script>
+  <script src="/core.js" defer></script>
+  <script src="/scene.js" defer></script>
+  <script src="/pad.js" defer></script>
+  <script src="/qrcode.js" defer></script>
+  <script src="/heartqr.js" defer></script>
+  <script src="/create.js" defer></script>
+  <script src="/more.js" data-site="handdrawn" defer></script>
+</head>
+<body>
+<main class="creator">
+  <header>
+    <h1>Some feelings are easier to <em>graph.</em></h1>
+    <p class="lede">Tell your story and draw a heart with your finger. It becomes an equation, and when they tap, math redraws your heart for them.</p>
+  </header>
+  <figure class="preview">
+    <canvas id="scene" role="img" aria-label="Two parallel lines meet, and a chain of circles redraws a hand-drawn heart from the point where they cross"></canvas>
+    <figcaption id="cap" class="cap" aria-hidden="true"></figcaption>
+    <span class="tag" aria-hidden="true">live preview</span>
+  </figure>
+  <form id="create" novalidate>
+    <fieldset class="step">
+      <legend><b>1</b>Your story</legend>
+      <div class="field"><label for="to">Who's it for?</label><input id="to" name="to" maxlength="40" autocomplete="off" autocapitalize="words" placeholder="Their name" required aria-describedby="error-to"><p id="error-to" class="error" hidden>Add their name first.</p></div>
+      <div class="field"><label for="from">From <span>(optional)</span></label><input id="from" name="from" maxlength="40" autocomplete="off" autocapitalize="words" placeholder="Your name"></div>
+      <div class="pair">
+        <div class="field"><label for="parallel">Parallel for <span>(optional)</span></label><input id="parallel" name="parallel" maxlength="24" autocomplete="off" placeholder="3 years"></div>
+        <div class="field"><label for="date">The day you met <span>(optional)</span></label><input id="date" name="date" type="date" min="1900-01-01" max="2100-12-31"></div>
+      </div>
+      <p class="hint">How long were you two side by side before it happened? And when did your lines finally cross?</p>
+    </fieldset>
+    <fieldset class="step">
+      <legend><b>2</b>Draw your heart</legend>
+      <p class="hint">One stroke, with your finger. Wobbly is perfect: it's yours.</p>
+      <canvas id="pad" role="img" aria-label="Drawing pad. Draw a heart in one stroke." aria-describedby="padstatus"></canvas>
+      <div class="padbar"><p id="padstatus" class="padstatus" role="status"></p><button id="clear" type="button">Clear</button></div>
+      <p id="eqtext" class="eq" hidden></p>
+      <p id="error-heart" class="error" hidden>Draw a heart first, or use the textbook one.</p>
+      <button id="textbook" class="linkish" type="button">Can't draw right now? Use a textbook heart</button>
+    </fieldset>
+    <fieldset class="step">
+      <legend><b>3</b>A note <span class="opt">(optional)</span></legend>
+      <div class="field"><label for="note" class="sr-only">A note</label><textarea id="note" name="note" maxlength="140" rows="3" placeholder="You were always the point I was heading to."></textarea><span class="count" id="count">0 / 140</span></div>
+    </fieldset>
+    <button class="primary" type="submit">Create their equation</button>
+  </form>
+  <section id="result" class="result" hidden aria-labelledby="ready">
+    <h2 id="ready" tabindex="-1">Their equation is ready.</h2>
+    <label for="link" class="sr-only">Their shareable link</label><input id="link" readonly>
+    <div class="actions"><button id="copy" class="primary" type="button">Copy link</button><a id="whatsapp" class="button" target="_blank" rel="noopener noreferrer">WhatsApp</a><button id="share" type="button" hidden>Share…</button><a id="open" class="button" target="_blank" rel="noopener noreferrer">Open it</a></div>
+    <button id="makeqr" type="button">Make a heart QR code</button>
+    <div id="qrbox" hidden><canvas id="qr" width="1000" height="1000" role="img" aria-label="QR code that opens their equation"></canvas><div class="actions"><button id="saveqr" type="button">Save QR</button><button id="qrstyle" type="button">Use a plain QR</button></div><p class="fine">Put it on a card or a gift. A shorter note makes the code easier to scan.</p></div>
+    <p class="fine">They open the link, tap, and watch your heart get redrawn by math.</p>
+  </section>
+  <footer><p>Free to make. No sign-up. Just a little math, and a lot of love.</p><p class="fine">Names, notes and your drawing travel in the link. Anyone with it can open it.</p><a href="https://github.com/Devansh-Singhal/hand-drawn-heart" target="_blank" rel="noopener noreferrer">Star it on GitHub</a><p class="fine">Made by Devansh Singhal</p></footer>
+</main>
+<p id="status" class="toast" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.vercel
+node_modules
+work
+.env*
+WORKFLOW.md
+PRODUCT.md
+DESIGN.md
+docs/
+.private/
